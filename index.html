@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Login Page</title>
+    <style>
+        /* Modern styling */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: linear-gradient(135deg, #00b09b, #96c93d); margin: 0; }
+        .login-box { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); width: 350px; text-align: center; }
+        h2 { margin-bottom: 20px; color: #333; }
+        input[type="text"], input[type="password"] { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+        
+        /* Show Password styling */
+        .show-pass-container { display: flex; align-items: center; font-size: 0.9rem; margin-bottom: 15px; color: #666; cursor: pointer; }
+        .show-pass-container input { margin-right: 8px; cursor: pointer; }
+
+        button { width: 100%; padding: 12px; background-color: #764ba2; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; transition: 0.3s; }
+        button:hover { background-color: #5a3782; }
+
+        /* Links styling */
+        .links { margin-top: 20px; font-size: 0.85rem; color: #666; }
+        .links a { color: #764ba2; text-decoration: none; font-weight: bold; }
+        .links a:hover { text-decoration: underline; }
+        .divider { margin: 10px 0; color: #ccc; }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Welcome Back</h2>
+    <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required>
+        
+        <input type="password" id="password" placeholder="Password" required>
+        
+        <!-- Show Password Checkbox -->
+        <label class="show-pass-container">
+            <input type="checkbox" id="togglePassword"> Show Password
+        </label>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="links">
+        <a href="#">Forgot Password?</a>
+        <div class="divider">or</div>
+        Don't have an account? <a href="sign up.html">Create New Account</a>
+    </div>
+</div>
+
+<script>
+    // 1. Show/Hide Password Logic
+    const passwordInput = document.getElementById('password');
+    const toggleCheckbox = document.getElementById('togglePassword');
+
+    toggleCheckbox.addEventListener('change', function() {
+        // Change the type from 'password' to 'text' and vice versa
+        passwordInput.type = this.checked ? 'text' : 'password';
+    });
+
+    // 2. Simple Login Logic (as before)
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert("Login attempt for: " + document.getElementById('username').value);
+    });
+</script>
+
+</body>
+</html>
